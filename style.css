@@ -173,12 +173,12 @@ a {
   filter: brightness(0) invert(1);
 }
 
+
 /* Botão voltar */
 .voltar {
-  position: fixed;
-  bottom: 24px;
-  left: calc(50% - 294px);
-  z-index: 1000;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 24px;
 }
 
 .voltar a {
@@ -198,9 +198,49 @@ a {
   color: #000000;
 }
 
-/* Card do projeto 1 */
-.card-projeto-1 {
-  width: 330px;
+
+/* Container da página de projetos */
+.container.projetos-container {
+  width: 860px;
+  height: auto;
+  min-height: 0;
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin: 40px auto;
+  box-sizing: border-box;
+}
+
+/* Título da página de projetos */
+.projetos-container .titulo {
+  margin-bottom: 32px;
+}
+
+/* Texto introdutório */
+.projetos-container .projetos {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.projetos-container .projetos p {
+  font-size: 16px;
+  text-align: justify;
+  margin: 0;
+}
+
+/* Grade dos projetos */
+.grade-projetos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+/* Cards dos projetos */
+.projetos-container .card-projeto {
+  width: 100%;
+  min-height: 220px;
   padding: 12px;
   border: 1px solid #ffffff;
   border-radius: 8px;
@@ -212,15 +252,17 @@ a {
   transition: background-color 0.3s ease;
 }
 
-.card-projeto-1 img {
+/* Imagens dos projetos */
+.projetos-container .card-projeto img {
   width: 100%;
-  height: 120px;
+  height: 150px;
   object-fit: cover;
   display: block;
   border-radius: 4px;
 }
 
-.acessar-projeto {
+/* Links dos projetos */
+.projetos-container .acessar-projeto {
   color: inherit;
   font-size: 14px;
   text-align: center;
@@ -228,11 +270,60 @@ a {
   transition: color 0.3s ease;
 }
 
-.card-projeto-1:hover {
+/* Efeito hover dos cards */
+.projetos-container .card-projeto:hover {
   background-color: #ffffff;
   border-color: #ffffff;
 }
 
-.card-projeto-1:hover .acessar-projeto {
+.projetos-container .card-projeto:hover .acessar-projeto {
   color: #000000;
+}
+
+/* Botão voltar */
+.projetos-container .voltar {
+  position: static;
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.projetos-container .voltar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  color: #ffffff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.projetos-container .voltar a:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+/* Responsividade para telas médias */
+@media (max-width: 900px) {
+  .container.projetos-container {
+    width: 90%;
+  }
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+  .grade-projetos {
+    grid-template-columns: 1fr;
+  }
+
+  .container.projetos-container {
+    width: 90%;
+    margin: 32px auto;
+  }
+
+  .projetos-container .titulo {
+    margin-bottom: 24px;
+  }
 }
